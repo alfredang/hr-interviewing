@@ -10,7 +10,7 @@
 
 **A single-file, zero-build interactive HR tool to generate structured, candidate-tailored interview questions from a CV, job description, and salary range.**
 
-[Live Demo](https://alfredang.github.io/hr-interviewing/) · [Report Bug](https://github.com/alfredang/hr-interviewing/issues) · [Request Feature](https://github.com/alfredang/hr-interviewing/issues)
+[Live Demo](https://alfredang.github.io/hr-recruitment/) · [Report Bug](https://github.com/alfredang/hr-recruitment/issues) · [Request Feature](https://github.com/alfredang/hr-recruitment/issues)
 
 </div>
 
@@ -21,6 +21,8 @@
 ## About
 
 The **HR Interview Question Generator** helps HR personnel design rigorous, role-specific interview plans in seconds. Paste a candidate's CV and a job description, set the salary range and interview level, and the tool produces a fully structured interview pack: a CV ↔ JD match analysis, 15+ tailored questions across eight competency areas, and a printable HR interview guide with scripts and a recommendation checklist.
+
+Question generation runs locally by default, or you can plug in your own **OpenAI** or **MiniMax** API key for AI-written, candidate-specific questions.
 
 The entire app is **one self-contained `index.html` file** — no build step, no framework, no backend. It runs anywhere a browser does.
 
@@ -34,8 +36,9 @@ The entire app is **one self-contained `index.html` file** — no build step, no
 | 🔍 Question controls | Live search, category filter, shortlist ★, hide, copy, per-question HR notes |
 | 📄 Interview guide | Auto-built guide with opening/salary/closing scripts, core questions, recommendation checklist — copy / download `.txt` / print |
 | 📊 Dashboard | Match score, missing skills, shortlisted count, readiness pill (Strong Fit / Ready / Needs Tech Review / Salary Review / Mismatch) |
-| 🌗 Theme | Dark default + light mode, persisted to `localStorage` |
-| 🔐 Token panel | Local-only Claude token storage with show/hide, ready for future API integration |
+| 🌗 Theme | Light default + dark mode, persisted to `localStorage` |
+| 🤖 AI generation | Optional OpenAI (GPT-4o-mini) or MiniMax (M2.7) question generation, with automatic fallback to the built-in engine |
+| 🔐 API key panel | Per-provider key storage with show/hide, save and clear — keys never leave your browser except to call that provider |
 | 📱 Responsive | Mobile-friendly grid layout with sticky tab nav |
 
 ## Tech Stack
@@ -45,8 +48,9 @@ The entire app is **one self-contained `index.html` file** — no build step, no
 | Markup | HTML5 |
 | Styling | CSS3 (CSS variables for theming, Grid, conic-gradient gauge, `@media print`) |
 | Logic | Vanilla JavaScript (ES2020, single IIFE, no frameworks) |
-| Storage | `localStorage` (token + theme) |
+| Storage | `localStorage` (per-provider API keys + provider choice + theme) |
 | Files | `FileReader` API, drag-and-drop, `Blob` downloads, `navigator.clipboard` |
+| AI (optional) | OpenAI / MiniMax chat-completions REST APIs via `fetch` |
 | Hosting | GitHub Pages (static) |
 
 ## Architecture
@@ -75,19 +79,20 @@ The entire app is **one self-contained `index.html` file** — no build step, no
 │  │  8 categories × N templates  │                          │
 │  └──────────────────────────────┘                          │
 │                                                             │
-│  callClaudeAPI(prompt, token)  ◀── future Claude API hook  │
+│  callProviderAPI(system, user) ◀── OpenAI / MiniMax (opt.) │
 └────────────────────────────────────────────────────────────┘
             │
             ▼
    ┌─────────────────┐
-   │  localStorage   │  hriq.token, hriq.theme
+   │  localStorage   │  hriq.token.<provider>,
+   │                 │  hriq.provider, hriq.theme
    └─────────────────┘
 ```
 
 ## Project Structure
 
 ```
-hr-interviewing/
+hr-recruitment/
 ├── index.html        # The entire app (HTML + CSS + JS)
 ├── screenshot.png    # README screenshot
 └── README.md
@@ -102,8 +107,8 @@ A modern browser. That's it.
 ### Run Locally
 
 ```bash
-git clone https://github.com/alfredang/hr-interviewing.git
-cd hr-interviewing
+git clone https://github.com/alfredang/hr-recruitment.git
+cd hr-recruitment
 open index.html        # macOS
 # or simply double-click index.html
 ```
@@ -128,19 +133,23 @@ This repo deploys automatically to **GitHub Pages** via a GitHub Actions workflo
 To deploy your own fork:
 1. Fork the repo
 2. Settings → Pages → Source: **GitHub Actions**
-3. Push to `main` — your site will be live at `https://<your-user>.github.io/hr-interviewing/`
+3. Push to `main` — your site will be live at `https://<your-user>.github.io/hr-recruitment/`
 
 You can also drop `index.html` into any static host (Netlify, Vercel, Cloudflare Pages, S3, an `<iframe>`, a USB stick).
 
-## Future Claude API Integration
+## AI Generation (optional)
 
-The prototype simulates question generation locally. To wire in the real Claude API, implement the `callClaudeAPI(prompt, token)` placeholder in `index.html` and route generation through it when a saved token is present.
+By default the app generates questions with its built-in, rule-based engine — no API key, no network calls. In **Settings** you can switch the generation mode to an AI provider:
 
-```javascript
-async function callClaudeAPI(prompt, token) {
-  // POST to Anthropic API with the user's saved token
-}
-```
+| Mode | Model | Key required |
+|---|---|---|
+| Local mode | built-in template engine | No |
+| OpenAI | `gpt-4o-mini` | Yes |
+| MiniMax | `MiniMax-M2.7` | Yes |
+
+Keys are stored **per provider** in `localStorage` and are sent only to that provider's API. If a request fails — bad key, network error, or an unparseable response — the app shows the reason and falls back to the local engine, so generation never dead-ends.
+
+> **Note:** the browser calls the provider API directly, so the key is visible to anyone with access to the browser's devtools. Use a training key with a low spend limit, not a production key.
 
 ## Contributing
 
@@ -149,7 +158,7 @@ async function callClaudeAPI(prompt, token) {
 3. Commit your changes
 4. Open a Pull Request
 
-Issues and feature requests welcome via [GitHub Issues](https://github.com/alfredang/hr-interviewing/issues).
+Issues and feature requests welcome via [GitHub Issues](https://github.com/alfredang/hr-recruitment/issues).
 
 ## License
 

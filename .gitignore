@@ -1,0 +1,17 @@
+# Distribution archives (rebuildable — never pushed to GitHub)
+*.zip
+
+# Source material the project was derived from — not ours to republish.
+**/reference/
+
+# Playwright MCP working files
+.playwright-mcp/
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS junk
+.DS_Store

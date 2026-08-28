@@ -1,41 +1,61 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>HR Interview Question Generator</title>
 <style>
-:root {
-  --bg: #0b1020;
-  --surface: #141a30;
-  --surface-2: #1c2440;
-  --text: #e6ebff;
-  --muted: #8a93b8;
-  --accent: #6c8cff;
-  --accent-2: #38d9a9;
-  --danger: #ff6b8b;
-  --warning: #ffc14d;
-  --border: #283156;
-  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+/* Palette aligned with https://alfredang.github.io/AICoaching/ */
+:root, [data-theme="light"] {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --text: #12233f;
+  --muted: #66708a;
+  --accent: #0b6e75;
+  --accent-strong: #085b61;
+  --accent-soft: #e9f8f4;
+  --accent-2: #0c8a78;
+  --heading: #0b5f68;
+  --link: #1F6FEB;
+  --danger: #b42318;
+  --danger-soft: #fdf1f0;
+  --warning: #7a4d00;
+  --warning-soft: #fff7e6;
+  --success: #1a7f37;
+  --border: #d8dee8;
+  --border-strong: #c3ccd9;
+  --hero: linear-gradient(135deg, #092f57 0%, #0c5c68 62%, #0c7c70 100%);
+  --shadow: 0 8px 28px rgba(16, 42, 67, 0.07);
   --radius: 12px;
 }
-[data-theme="light"] {
-  --bg: #f5f7fb;
-  --surface: #ffffff;
-  --surface-2: #f0f3fa;
-  --text: #1a2240;
-  --muted: #5b6485;
-  --accent: #4361ee;
-  --accent-2: #16a085;
-  --danger: #d62849;
-  --warning: #d68910;
-  --border: #dde3f0;
-  --shadow: 0 4px 18px rgba(20,30,60,0.08);
+[data-theme="dark"] {
+  --bg: #071b28;
+  --surface: #0d2a38;
+  --surface-2: #123545;
+  --text: #e8f2f4;
+  --muted: #9ab3bd;
+  --accent: #3fb5ad;
+  --accent-strong: #56c9bf;
+  --accent-soft: rgba(63, 181, 173, 0.14);
+  --accent-2: #47c9a5;
+  --heading: #83f2cf;
+  --link: #7fb4ff;
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.14);
+  --warning: #f0c37a;
+  --warning-soft: rgba(240, 195, 122, 0.14);
+  --success: #5fd08a;
+  --border: #1d4557;
+  --border-strong: #2a5a6c;
+  --hero: linear-gradient(135deg, #05202f 0%, #093f4c 62%, #0a5d55 100%);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
   background: var(--bg);
   color: var(--text);
   transition: background-color .25s ease, color .25s ease;
@@ -43,7 +63,7 @@ body {
   display: flex;
   flex-direction: column;
 }
-a { color: var(--accent); }
+a { color: var(--link); }
 nav.topbar {
   position: sticky;
   top: 0;
@@ -66,7 +86,7 @@ nav.topbar {
 }
 .brand .dot {
   width: 12px; height: 12px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--hero);
 }
 .tabs {
   display: flex;
@@ -105,12 +125,13 @@ nav.topbar {
 }
 .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
 .btn.primary {
-  background: linear-gradient(135deg, var(--accent), #8aa8ff);
+  background: var(--accent);
   border-color: transparent;
-  color: white;
+  color: #fff;
 }
-.btn.success { background: var(--accent-2); border-color: transparent; color: white; }
-.btn.danger { background: var(--danger); border-color: transparent; color: white; }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn.success { background: var(--accent-2); border-color: transparent; color: #fff; }
+.btn.danger { background: var(--danger); border-color: transparent; color: #fff; }
 .btn.ghost { background: transparent; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
@@ -122,15 +143,15 @@ main { padding: 22px; max-width: 1200px; margin: 0 auto; width: 100%; flex: 1; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
+  border-radius: 16px;
+  padding: 22px;
   box-shadow: var(--shadow);
   margin-bottom: 16px;
   transition: transform .2s, border-color .2s;
 }
 .card:hover { border-color: var(--accent); }
-.card h2, .card h3 { margin-top: 0; }
-.section-title { font-size: 1.1rem; margin: 0 0 10px; display:flex; align-items:center; gap:8px; }
+.card h2, .card h3 { margin-top: 0; color: var(--heading); }
+.section-title { font-size: 1.25rem; margin: 0 0 10px; display:flex; align-items:center; gap:8px; }
 .muted { color: var(--muted); font-size: .9rem; }
 
 .grid { display: grid; gap: 14px; }
@@ -152,7 +173,7 @@ input[type="text"], input[type="password"], input[type="number"], textarea, sele
 }
 input:focus, textarea:focus, select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(108,140,255,.2);
+  box-shadow: 0 0 0 3px rgba(11,110,117,.18);
 }
 textarea { resize: vertical; min-height: 110px; }
 .field { margin-bottom: 14px; }
@@ -174,7 +195,7 @@ textarea { resize: vertical; min-height: 110px; }
   transition: all .2s;
 }
 .chip-check input { display: none; }
-.chip-check.checked, .chip-check:hover { border-color: var(--accent); background: rgba(108,140,255,.12); }
+.chip-check.checked, .chip-check:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 .dropzone {
   border: 2px dashed var(--border);
@@ -185,13 +206,13 @@ textarea { resize: vertical; min-height: 110px; }
   cursor: pointer;
   transition: all .2s;
 }
-.dropzone.over { border-color: var(--accent); background: rgba(108,140,255,.08); }
+.dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
 .dropzone .icon {
   width: 42px; height: 42px; margin: 0 auto 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--hero);
   display: flex; align-items: center; justify-content: center;
-  color: white; font-size: 1.4rem;
+  color: #fff; font-size: 1.4rem;
 }
 .file-name { margin-top: 8px; font-size: .9rem; color: var(--muted); }
 
@@ -265,9 +286,9 @@ textarea { resize: vertical; min-height: 110px; }
   font-size: .82rem;
   margin: 2px;
 }
-.chip.match { background: rgba(56,217,169,.15); border-color: var(--accent-2); color: var(--accent-2); }
-.chip.miss { background: rgba(255,107,139,.12); border-color: var(--danger); color: var(--danger); }
-.chip.warn { background: rgba(255,193,77,.15); border-color: var(--warning); color: var(--warning); }
+.chip.match { background: var(--accent-soft); border-color: var(--accent-2); color: var(--accent-2); }
+.chip.miss { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.chip.warn { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
 
 .progress {
   background: var(--surface-2);
@@ -290,7 +311,7 @@ textarea { resize: vertical; min-height: 110px; }
 .controls-row input[type="text"] { flex: 2; min-width: 200px; }
 .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .filter-chips .chip { cursor: pointer; user-select: none; }
-.filter-chips .chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+.filter-chips .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 details.cat-block {
   background: var(--surface);
@@ -322,21 +343,21 @@ details.cat-block[open] summary::before { transform: rotate(90deg); }
   margin-top: 10px;
   transition: all .2s;
 }
-.q-card.shortlisted { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(56,217,169,.18); }
+.q-card.shortlisted { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(12,138,120,.20); }
 .q-card.hidden-q { opacity: .4; }
 .q-head { display:flex; gap:8px; align-items:center; flex-wrap: wrap; margin-bottom:8px; }
 .q-num {
-  background: var(--accent); color: white; font-weight: 700;
+  background: var(--accent); color: #fff; font-weight: 700;
   padding: 2px 8px; border-radius: 6px; font-size: .85rem;
 }
 .badge {
   font-size: .72rem; padding: 2px 8px; border-radius: 999px;
   text-transform: uppercase; letter-spacing: .03em; font-weight: 600;
 }
-.badge.easy { background: rgba(56,217,169,.18); color: var(--accent-2); }
-.badge.medium { background: rgba(255,193,77,.18); color: var(--warning); }
-.badge.hard { background: rgba(255,107,139,.18); color: var(--danger); }
-.badge.cat { background: rgba(108,140,255,.18); color: var(--accent); }
+.badge.easy { background: var(--accent-soft); color: var(--accent-2); }
+.badge.medium { background: var(--warning-soft); color: var(--warning); }
+.badge.hard { background: var(--danger-soft); color: var(--danger); }
+.badge.cat { background: var(--accent-soft); color: var(--accent); }
 .q-body { font-size: 1rem; margin: 6px 0 10px; line-height: 1.45; }
 .q-meta { font-size: .85rem; color: var(--muted); margin: 4px 0; }
 .q-meta strong { color: var(--text); }
@@ -363,11 +384,11 @@ details.cat-block[open] summary::before { transform: rotate(90deg); }
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
-.status-pill.ready { background: rgba(56,217,169,.18); color: var(--accent-2); border-color: var(--accent-2); }
-.status-pill.tech { background: rgba(108,140,255,.18); color: var(--accent); border-color: var(--accent); }
-.status-pill.salary { background: rgba(255,193,77,.18); color: var(--warning); border-color: var(--warning); }
-.status-pill.mismatch, .status-pill.warn { background: rgba(255,107,139,.18); color: var(--danger); border-color: var(--danger); }
-.status-pill.strong { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border-color: transparent; }
+.status-pill.ready { background: var(--accent-soft); color: var(--accent-2); border-color: var(--accent-2); }
+.status-pill.tech { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.status-pill.salary { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+.status-pill.mismatch, .status-pill.warn { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.status-pill.strong { background: var(--hero); color: #fff; border-color: transparent; }
 
 /* Empty state */
 .empty {
@@ -395,8 +416,25 @@ details.cat-block[open] summary::before { transform: rotate(90deg); }
   display: inline-block; padding: 4px 10px; border-radius: 6px;
   font-size: .85rem; margin-top: 8px;
 }
-.token-status.none { background: rgba(255,107,139,.12); color: var(--danger); }
-.token-status.saved { background: rgba(56,217,169,.18); color: var(--accent-2); }
+.token-status.none { background: var(--danger-soft); color: var(--danger); }
+.token-status.saved { background: var(--accent-soft); color: var(--success); }
+.key-notice {
+  font-size: .82rem;
+  color: var(--warning);
+  background: var(--warning-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 10px;
+}
+.demo-note {
+  font-size: .88rem;
+  color: var(--heading);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 10px;
+}
 
 /* Footer */
 footer {
@@ -407,7 +445,7 @@ footer {
   font-size: .9rem;
   margin-top: auto;
 }
-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
 footer a:hover { text-decoration: underline; }
 
 /* Guide */
@@ -424,9 +462,35 @@ footer a:hover { text-decoration: underline; }
   overflow: auto;
 }
 
+/* Hero banner (AICoaching house style) */
+header.site {
+  background: var(--hero);
+  color: #fff;
+  padding: 34px 20px 32px;
+}
+header.site .hero-inner { max-width: 1200px; margin: 0 auto; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #83f2cf;
+}
+header.site h1 {
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  line-height: 1.05; margin: 8px 0 0;
+  letter-spacing: -0.03em; max-width: 860px;
+}
+header.site p { font-size: 1.05rem; opacity: 0.94; margin-top: 12px; max-width: 790px; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero-pill {
+  padding: 7px 11px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.10);
+  border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+}
+
 /* Mobile */
 @media (max-width: 768px) {
   nav.topbar { padding: 10px 14px; }
+  header.site { padding: 24px 14px; }
   main { padding: 14px; }
   .brand { font-size: 1rem; }
   .tab-btn { padding: 6px 10px; font-size: .85rem; }
@@ -434,7 +498,7 @@ footer a:hover { text-decoration: underline; }
 
 /* Print */
 @media print {
-  nav.topbar, footer, .tab-btn, .btn, .controls-row, #toast-host { display: none !important; }
+  nav.topbar, header.site, footer, .tab-btn, .btn, .controls-row, #toast-host { display: none !important; }
   body { background: white; color: black; }
   .panel { display: none !important; }
   body.printing #panel-guide { display: block !important; }
@@ -457,6 +521,19 @@ footer a:hover { text-decoration: underline; }
     <button class="btn danger" id="reset-app">Reset</button>
   </div>
 </nav>
+
+<header class="site">
+  <div class="hero-inner">
+    <div class="eyebrow">AI-Assisted Hiring</div>
+    <h1>HR Interview Question Generator</h1>
+    <p>Turn a CV and a job description into a structured, competency-based interview set — with a CV match analysis and a ready-to-run interview guide.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">CV &times; JD matching</span>
+      <span class="hero-pill">Competency-based questions</span>
+      <span class="hero-pill">Printable interview guide</span>
+    </div>
+  </div>
+</header>
 
 <main>
   <!-- SETUP -->
@@ -598,18 +675,31 @@ footer a:hover { text-decoration: underline; }
   <!-- SETTINGS -->
   <section class="panel" id="panel-settings">
     <div class="card">
-      <h2 class="section-title">Claude Code Token / Subscription Key</h2>
-      <p class="muted">Required only when enabling real AI generation. Prototype uses local logic.</p>
+      <h2 class="section-title">AI Provider &amp; API Key</h2>
+      <p class="muted">Choose how questions are generated. Local mode needs no key; OpenAI and MiniMax call their API with the key you provide.</p>
+
       <div class="field">
-        <label>Token</label>
+        <label for="provider-select">Generation mode</label>
+        <select id="provider-select">
+          <option value="local">Local mode — no API key needed</option>
+          <option value="openai">OpenAI (GPT-4o-mini)</option>
+          <option value="minimax">MiniMax (M2.7)</option>
+        </select>
+      </div>
+
+      <div class="field" id="key-field">
+        <label for="token-input">API key</label>
         <div class="token-input-row">
-          <input type="password" id="token-input" placeholder="sk-ant-..." />
+          <input type="password" id="token-input" placeholder="sk-..." autocomplete="off" />
           <button class="btn" id="btn-toggle-token">Show</button>
           <button class="btn primary" id="btn-save-token">Save</button>
+          <button class="btn danger" id="btn-clear-token">Clear</button>
         </div>
-        <div class="token-status none" id="token-status">Token not added</div>
+        <div class="token-status none" id="token-status">No key saved</div>
+        <div class="key-notice" id="key-notice">Use a training key with a low spend limit. Keys are stored per provider in this browser only and are never sent anywhere except that provider's API. Never use a production key.</div>
       </div>
-      <p class="muted">🔒 Your token is stored locally in your browser and is only used when making AI requests.</p>
+
+      <div class="demo-note" id="local-note">Local mode builds the question set with the built-in rule-based engine. It makes no external API calls and is ideal for workshops.</div>
     </div>
 
     <div class="card">
@@ -636,7 +726,16 @@ footer a:hover { text-decoration: underline; }
   "use strict";
 
   // ============ STATE ============
-  const LS = { TOKEN: "hriq.token", THEME: "hriq.theme" };
+  const LS = { TOKEN: "hriq.token", THEME: "hriq.theme", PROVIDER: "hriq.provider" };
+
+  // Supported AI providers. "local" uses the built-in rule-based engine (no key).
+  const PROVIDERS = {
+    local:   { label: "Local mode", local: true },
+    openai:  { label: "OpenAI", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", host: "api.openai.com", placeholder: "sk-..." },
+    minimax: { label: "MiniMax", url: "https://api.minimax.io/v1/chat/completions", model: "MiniMax-M2.7", host: "api.minimax.io", placeholder: "Your MiniMax API key" }
+  };
+  // Keys are stored per provider so switching providers does not lose the other key.
+  const keyStorageId = (p) => LS.TOKEN + "." + p;
   const FOCUS_OPTIONS = [
     "HR Screening", "Behavioural Interview", "Technical Interview",
     "Culture Fit", "Leadership", "Salary Expectation", "Final Round"
@@ -680,7 +779,8 @@ footer a:hover { text-decoration: underline; }
     catFilter: "All",
     search: "",
     token: "",
-    theme: "dark",
+    provider: "local",
+    theme: "light",
     fileName: ""
   };
 
@@ -718,25 +818,56 @@ footer a:hover { text-decoration: underline; }
     localStorage.setItem(LS.THEME, state.theme);
   }
   function loadTheme() {
-    const t = localStorage.getItem(LS.THEME) || "dark";
+    const t = localStorage.getItem(LS.THEME) || "light";
     applyTheme(t);
   }
 
-  // ============ TOKEN ============
+  // ============ PROVIDER + API KEY ============
+  function loadProvider() {
+    const p = localStorage.getItem(LS.PROVIDER);
+    state.provider = PROVIDERS[p] ? p : "local";
+    $("provider-select").value = state.provider;
+    loadToken();
+    renderProviderUI();
+  }
+  function changeProviderHandler() {
+    state.provider = $("provider-select").value;
+    localStorage.setItem(LS.PROVIDER, state.provider);
+    loadToken();
+    renderProviderUI();
+  }
+  function renderProviderUI() {
+    const isLocal = state.provider === "local";
+    $("key-field").style.display = isLocal ? "none" : "block";
+    $("local-note").style.display = isLocal ? "block" : "none";
+    if (!isLocal) $("token-input").placeholder = PROVIDERS[state.provider].placeholder;
+  }
+
   function loadToken() {
-    state.token = localStorage.getItem(LS.TOKEN) || "";
-    $("token-input").value = state.token;
+    state.token = state.provider === "local" ? "" : (localStorage.getItem(keyStorageId(state.provider)) || "");
+    const inp = $("token-input");
+    inp.value = state.token;
+    inp.type = "password";
+    $("btn-toggle-token").textContent = "Show";
     renderTokenStatus();
   }
   function saveTokenHandler() {
+    if (state.provider === "local") return;
     state.token = $("token-input").value.trim();
     if (state.token) {
-      localStorage.setItem(LS.TOKEN, state.token);
-      showToast("Token saved locally", "success");
+      localStorage.setItem(keyStorageId(state.provider), state.token);
+      showToast(PROVIDERS[state.provider].label + " API key saved locally", "success");
     } else {
-      localStorage.removeItem(LS.TOKEN);
-      showToast("Token cleared", "warn");
+      localStorage.removeItem(keyStorageId(state.provider));
+      showToast("API key cleared", "warn");
     }
+    renderTokenStatus();
+  }
+  function clearTokenHandler() {
+    localStorage.removeItem(keyStorageId(state.provider));
+    state.token = "";
+    $("token-input").value = "";
+    showToast("API key cleared", "warn");
     renderTokenStatus();
   }
   function toggleTokenVisibility() {
@@ -747,13 +878,49 @@ footer a:hover { text-decoration: underline; }
   }
   function renderTokenStatus() {
     const s = $("token-status");
-    if (state.token) { s.className = "token-status saved"; s.textContent = "✓ Token saved locally"; }
-    else { s.className = "token-status none"; s.textContent = "Token not added — required for AI generation"; }
+    if (state.token) {
+      s.className = "token-status saved";
+      s.textContent = "\u2713 " + PROVIDERS[state.provider].label + " key saved (ending \u2026" + state.token.slice(-4) + ")";
+    } else {
+      s.className = "token-status none";
+      s.textContent = "No key saved — required for " + PROVIDERS[state.provider].label + " generation";
+    }
   }
 
-  // Future Claude API integration placeholder.
-  async function callClaudeAPI(prompt, token) {
-    throw new Error("Claude API integration not implemented in prototype");
+  // Chat-completions call. OpenAI and MiniMax share the same request shape.
+  async function callProviderAPI(systemPrompt, userPrompt) {
+    const cfg = PROVIDERS[state.provider];
+    if (!cfg || cfg.local) throw new Error("Local mode does not call an API");
+    if (!state.token) throw new Error("No API key saved for " + cfg.label);
+
+    const res = await fetch(cfg.url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + state.token
+      },
+      body: JSON.stringify({
+        model: cfg.model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt }
+        ],
+        temperature: 0.7
+      })
+    });
+
+    if (!res.ok) {
+      let detail = "";
+      try {
+        const err = await res.json();
+        detail = (err && err.error && err.error.message) ? err.error.message : "";
+      } catch (e) { /* response was not JSON */ }
+      throw new Error(cfg.label + " API error " + res.status + (detail ? ": " + detail : ""));
+    }
+    const data = await res.json();
+    const msg = data && data.choices && data.choices[0] && data.choices[0].message;
+    if (!msg || !msg.content) throw new Error(cfg.label + " returned an empty response");
+    return msg.content;
   }
 
   // ============ TABS ============
@@ -996,6 +1163,66 @@ collaborate with product and frontend teams. We value ownership, communication, 
     ]
   };
 
+  // Generate the question set via the selected AI provider.
+  // Returns the same object shape as generateQuestions(); throws on any failure
+  // so the caller can fall back to the local engine.
+  async function generateQuestionsAI() {
+    const ctx = state.analysis;
+    const focus = state.focus.length ? state.focus.join(", ") : "General interview";
+
+    const systemPrompt =
+      "You are an expert HR interviewer designing a structured interview. " +
+      "Return ONLY a JSON array — no markdown fences, no commentary. " +
+      "Produce 16 to 24 question objects, each with exactly these string fields: " +
+      "question, category, difficulty, competency, followUp, listenFor, redFlags. " +
+      "category must be one of: " + CATEGORIES.join(" | ") + ". " +
+      "difficulty must be one of: Easy | Medium | Hard. " +
+      "Cover every category, weighting the requested focus areas more heavily. " +
+      "Questions must be specific to this candidate and job description, not generic.";
+
+    const userPrompt =
+      "Candidate name: " + state.candidate + "\n" +
+      "Job title: " + state.job + "\n" +
+      "Seniority level: " + (state.level || "Not specified") + "\n" +
+      "Salary range: " + (state.salaryMin || "?") + " - " + (state.salaryMax || "?") + "\n" +
+      "Interview focus areas: " + focus + "\n" +
+      "Skills matched between CV and JD: " + (ctx.matching.join(", ") || "none") + "\n" +
+      "Required skills missing from the CV: " + (ctx.missing.join(", ") || "none") + "\n\n" +
+      "CANDIDATE CV:\n" + state.cv + "\n\n" +
+      "JOB DESCRIPTION:\n" + state.jd;
+
+    const raw = await callProviderAPI(systemPrompt, userPrompt);
+
+    // Strip markdown fences if the model wrapped the JSON anyway.
+    let text = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+    const first = text.indexOf("[");
+    const last = text.lastIndexOf("]");
+    if (first === -1 || last === -1 || last <= first) throw new Error("AI response was not a JSON array");
+
+    let parsed;
+    try {
+      parsed = JSON.parse(text.slice(first, last + 1));
+    } catch (e) {
+      throw new Error("Could not parse the AI response as JSON");
+    }
+    if (!Array.isArray(parsed) || !parsed.length) throw new Error("AI returned no questions");
+
+    const valid = ["Easy", "Medium", "Hard"];
+    const cleaned = parsed
+      .filter(q => q && typeof q.question === "string" && q.question.trim())
+      .map(q => ({
+        question: String(q.question).trim(),
+        category: CATEGORIES.includes(q.category) ? q.category : "Role Fit",
+        difficulty: valid.includes(q.difficulty) ? q.difficulty : "Medium",
+        competency: String(q.competency || "General").trim(),
+        followUp: String(q.followUp || "").trim(),
+        listenFor: String(q.listenFor || "").trim(),
+        redFlags: String(q.redFlags || "").trim()
+      }));
+    if (!cleaned.length) throw new Error("AI returned no usable questions");
+    return cleaned;
+  }
+
   function generateQuestions() {
     const ctx = state.analysis;
     const c = state;
@@ -1058,9 +1285,30 @@ collaborate with product and frontend teams. We value ownership, communication, 
     }
     $("gen-loading").style.display = "block";
     $("btn-generate").disabled = true;
-    await new Promise(r => setTimeout(r, 600));
+
     state.analysis = buildAnalysis();
-    state.questions = generateQuestions();
+    state.questions = null;
+
+    if (state.provider !== "local") {
+      if (!state.token) {
+        showToast("Add your " + PROVIDERS[state.provider].label + " API key in Settings, or switch to Local mode", "warn");
+        $("gen-loading").style.display = "none";
+        $("btn-generate").disabled = false;
+        switchTab("settings");
+        return;
+      }
+      try {
+        state.questions = await generateQuestionsAI();
+        showToast("Questions generated with " + PROVIDERS[state.provider].label, "success");
+      } catch (err) {
+        showToast(err.message + " — falling back to local mode", "error");
+        state.questions = null;
+      }
+    } else {
+      await new Promise(r => setTimeout(r, 600));
+    }
+
+    if (!state.questions || !state.questions.length) state.questions = generateQuestions();
     state.shortlisted = new Set();
     state.hidden = new Set();
     state.notes = {};
@@ -1365,8 +1613,10 @@ collaborate with product and frontend teams. We value ownership, communication, 
 
   // ============ RESET ============
   function resetApp() {
-    if (!confirm("This will erase all data including your saved token and theme preference. Continue?")) return;
+    if (!confirm("This will erase all data including your saved API keys and theme preference. Continue?")) return;
+    Object.keys(PROVIDERS).forEach(p => localStorage.removeItem(keyStorageId(p)));
     localStorage.removeItem(LS.TOKEN);
+    localStorage.removeItem(LS.PROVIDER);
     localStorage.removeItem(LS.THEME);
     location.reload();
   }
@@ -1374,7 +1624,7 @@ collaborate with product and frontend teams. We value ownership, communication, 
   // ============ INIT ============
   function init() {
     loadTheme();
-    loadToken();
+    loadProvider();
     buildFocusGroup();
 
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -1394,6 +1644,8 @@ collaborate with product and frontend teams. We value ownership, communication, 
 
     $("btn-toggle-token").addEventListener("click", toggleTokenVisibility);
     $("btn-save-token").addEventListener("click", saveTokenHandler);
+    $("btn-clear-token").addEventListener("click", clearTokenHandler);
+    $("provider-select").addEventListener("change", changeProviderHandler);
 
     $("q-search").addEventListener("input", e => { state.search = e.target.value; renderQuestions(); });
     $("btn-copy-all").addEventListener("click", copyAllQuestions);
